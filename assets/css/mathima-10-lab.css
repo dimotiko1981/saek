@@ -1,0 +1,34 @@
+
+/* Μάθημα 10 · συμπληρωματικές προσαρμογές, με βάση το ίδιο theme του Εργαστηρίου 8. */
+.lab10-data-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.lab10-data-grid>div{border:1px solid rgba(64,215,239,.28);background:#0b2836;border-radius:12px;padding:14px;min-width:0}
+.lab10-data-grid span{font-size:10px;color:#a6c4d2;display:block;margin-bottom:8px}
+.lab10-data-grid b{font-size:20px;letter-spacing:-.02em;color:#eaf8ff}
+.lab10-log{width:100%;border-collapse:collapse;font-size:12px;line-height:1.55;margin-top:12px;table-layout:fixed}
+.lab10-log caption{text-align:left;color:#a4cf88;font-weight:800;margin-bottom:10px}
+.lab10-log th,.lab10-log td{border-bottom:1px solid rgba(111,175,205,.26);padding:11px 8px;text-align:left;overflow-wrap:anywhere;vertical-align:top}
+.lab10-log thead{background:#12384a;color:#a6e5ec}.lab10-log tbody tr:nth-child(even){background:rgba(64,215,239,.05)}
+.lab10-tip{display:block;color:#a5bacb;font-size:11px;margin-top:12px;line-height:1.6}
+.lab10-case-count{color:#a4cf88;font-weight:800;font-size:12px;letter-spacing:.08em}
+.lab10-answer-status{margin:12px 0 0;color:#a4cf88;font-weight:800}
+.lab10-go-back{color:#40d7ef}
+.lab10-question{font-size:15px!important;color:#e9f4f9!important;font-weight:750!important;line-height:1.6!important}
+@media(max-width:650px){.lab10-data-grid{grid-template-columns:1fr}.lab10-log{font-size:11px}.lab10-log th,.lab10-log td{padding:9px 5px}}
+
+/* Μάθημα 10: διαδραστικό διαγνωστικό, χωρίς αλλαγές στα κοινά γραφικά. */
+.m10-reader{margin:18px 0;padding:16px;border:1px solid rgba(73,213,231,.42);background:linear-gradient(145deg,#071824,#133843);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.m10-reader-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.13);padding-bottom:10px;font-size:12px;color:#a6e5ec;font-weight:800;letter-spacing:.08em}
+.m10-reader-screen{min-height:84px;white-space:pre-line;font:700 13px/1.6 'Manrope',Arial,sans-serif;color:#c5f6de;background:#06161b;border:1px solid rgba(159,216,185,.3);padding:12px;border-radius:9px;margin:12px 0}
+.m10-reader-actions{display:flex;flex-wrap:wrap;gap:10px}
+.m10-reader-actions button{padding:10px 12px;border-radius:8px;border:1px solid #50d7e8;background:#163848;color:#e9fbff;font:800 12px 'Manrope',Arial,sans-serif;cursor:pointer}
+.m10-reader-actions button:disabled{opacity:.42;cursor:not-allowed}
+.m10-port-wrap{margin:12px auto;max-width:370px;border:2px solid #4fc4df;border-radius:27px 27px 14px 14px;background:#082a36;padding:13px 15px 20px;}
+.m10-port-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;}
+.m10-pin{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1.15;background:#235061;border:1px solid #6cc4d5;color:#eff8ff;border-radius:5px;font:800 11px 'Manrope',Arial,sans-serif;min-width:0}
+.m10-port-caption{font-size:11px;color:#afceda;line-height:1.55;text-align:center;margin:10px auto}
+.m10-badge{font-size:12px;color:#a4cf88;font-weight:800}
+.m10-scan-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:12px 0;font-size:12px}
+.m10-scan-table th,.m10-scan-table td{border-bottom:1px solid rgba(80,185,204,.26);padding:8px;overflow-wrap:anywhere;text-align:left}
+.m10-scan-table th{color:#8edbea;}
+.m10-prompt-hint{margin:10px 0;color:#a9c5d3;font-size:12px;line-height:1.6}
+@media(max-width:600px){.m10-port-grid{gap:4px}.m10-pin{font-size:10px}.m10-reader{padding:12px}.m10-reader-screen{font-size:12px}}
