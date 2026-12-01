@@ -1,0 +1,16 @@
+
+/* Μαθημα 9 · συμπληρωματικές προσαρμογές, με βάση το ίδιο theme του Εργαστηρίου 8. */
+.lab9-data-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.lab9-data-grid>div{border:1px solid rgba(64,215,239,.28);background:#0b2836;border-radius:12px;padding:14px;min-width:0}
+.lab9-data-grid span{font-size:10px;color:#a6c4d2;display:block;margin-bottom:8px}
+.lab9-data-grid b{font-size:20px;letter-spacing:-.02em;color:#eaf8ff}
+.lab9-log{width:100%;border-collapse:collapse;font-size:12px;line-height:1.55;margin-top:12px;table-layout:fixed}
+.lab9-log caption{text-align:left;color:#a4cf88;font-weight:800;margin-bottom:10px}
+.lab9-log th,.lab9-log td{border-bottom:1px solid rgba(111,175,205,.26);padding:11px 8px;text-align:left;overflow-wrap:anywhere;vertical-align:top}
+.lab9-log thead{background:#12384a;color:#a6e5ec}.lab9-log tbody tr:nth-child(even){background:rgba(64,215,239,.05)}
+.lab9-tip{display:block;color:#a5bacb;font-size:11px;margin-top:12px;line-height:1.6}
+.lab9-case-count{color:#a4cf88;font-weight:800;font-size:12px;letter-spacing:.08em}
+.lab9-answer-status{margin:12px 0 0;color:#a4cf88;font-weight:800}
+.lab9-go-back{color:#40d7ef}
+.lab9-question{font-size:15px!important;color:#e9f4f9!important;font-weight:750!important;line-height:1.6!important}
+@media(max-width:650px){.lab9-data-grid{grid-template-columns:1fr}.lab9-log{font-size:11px}.lab9-log th,.lab9-log td{padding:9px 5px}}
