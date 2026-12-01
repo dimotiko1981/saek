@@ -114,14 +114,70 @@
   const topologyCases = topologyDefinitions.map(t=>({title:t[0],description:t[1],evidence:t[2],diagram:diagramSVG(t[3]),question:'Ποια περιγραφή του σχηματικού δικτύου είναι η ακριβέστερη;',options:topolOptions,correct:topolOptions.indexOf(t[4]),explain:t[5]}));
 
   const slotOptions=['Αισθητήρας','ECU ελέγχου','Μονάδα πλαισίου','Gateway','Ενεργοποιητής','Μονάδα διάγνωσης'];
+  // Η εκφώνηση δίνει ΜΟΝΟ περιορισμούς σχεδιασμού, όχι έτοιμη σειρά.
+  // Τα slots είναι εκπαιδευτικά, προκαθορισμένα από τη διαμόρφωση του δικτύου.
   const flexMissions=[
-    ['Πρώτος στατικός κύκλος','Ο αισθητήρας μεταδίδει πριν από την ECU, έπειτα η μονάδα πλαισίου και τέλος το gateway.',[0,1,2,3]],
-    ['Προτεραιότητα στη διαδικασία ελέγχου','Πρώτα η ECU, έπειτα ο αισθητήρας, μετά το gateway και τελευταία η μονάδα πλαισίου.',[1,0,3,2]],
-    ['Ανάδραση ενεργοποιητή','ECU → ενεργοποιητής → αισθητήρας → gateway.',[1,4,0,3]],
-    ['Αποστολή δεδομένων πλαισίου','Μονάδα πλαισίου → ECU → gateway → ενεργοποιητής.',[2,1,3,4]],
-    ['Εναλλακτική στατική ανάθεση','Gateway → αισθητήρας → ECU → μονάδα πλαισίου.',[3,0,1,2]],
-    ['Επαναλαμβανόμενος κύκλος','Αισθητήρας → μονάδα πλαισίου → ECU → μονάδα διάγνωσης.',[0,2,1,5]]
-  ].map((m,i)=>({title:m[0],description:m[1],solution:m[2],channel:i>=4?'Κανάλι B (εκπαιδευτικό σενάριο)':'Κανάλι A (εκπαιδευτικό σενάριο)'}));
+    {
+      title:'Πρώτος στατικός κύκλος',
+      description:'Τέσσερις μονάδες πρέπει να χρησιμοποιήσουν τέσσερα προκαθορισμένα slots. Βρες τη μοναδική σειρά που ικανοποιεί όλα τα στοιχεία.',
+      clues:[
+        'Το Gateway έχει δεσμευτεί για το τελευταίο slot.',
+        'Ο αισθητήρας πρέπει να μεταδώσει πριν από όλες τις άλλες μονάδες.',
+        'Η μονάδα πλαισίου μεταδίδει αμέσως μετά την ECU ελέγχου.'
+      ],
+      solution:[0,1,2,3], channel:'Κανάλι A'
+    },
+    {
+      title:'Σωστή ανάθεση χρονικών θέσεων',
+      description:'Οι μονάδες έχουν συγκεκριμένες απαιτήσεις στο πρόγραμμα επικοινωνίας. Συνδύασε τις πληροφορίες, χωρίς να βασιστείς σε υποτιθέμενη προτεραιότητα της ECU.',
+      clues:[
+        'Η μονάδα πλαισίου καταλαμβάνει την τελευταία θέση.',
+        'Η ECU ελέγχου μεταδίδει πριν από τον αισθητήρα.',
+        'Το Gateway πρέπει να μεταδώσει ανάμεσα στον αισθητήρα και τη μονάδα πλαισίου.'
+      ],
+      solution:[1,0,3,2], channel:'Κανάλι A'
+    },
+    {
+      title:'Εντολή και ανάδραση',
+      description:'Το πρόγραμμα περιλαμβάνει ECU ελέγχου, ενεργοποιητή, αισθητήρα και Gateway. Ποια διάταξη ικανοποιεί τις απαιτήσεις της άσκησης;',
+      clues:[
+        'Το Gateway χρησιμοποιεί την τελευταία θέση.',
+        'Ο ενεργοποιητής πρέπει να μεταδώσει αμέσως μετά την ECU ελέγχου.',
+        'Η ECU ελέγχου πρέπει να προηγείται του αισθητήρα.'
+      ],
+      solution:[1,4,0,3], channel:'Κανάλι A'
+    },
+    {
+      title:'Δεδομένα από τη μονάδα πλαισίου',
+      description:'Σχεδίασε ένα στατικό πρόγραμμα για τη μονάδα πλαισίου, την ECU, το Gateway και τον ενεργοποιητή.',
+      clues:[
+        'Η μονάδα πλαισίου έχει το πρώτο slot.',
+        'Το Gateway μεταδίδει αμέσως μετά την ECU ελέγχου.',
+        'Ο ενεργοποιητής μεταδίδει αργότερα από το Gateway.'
+      ],
+      solution:[2,1,3,4], channel:'Κανάλι A'
+    },
+    {
+      title:'Ανάθεση στο δεύτερο κανάλι',
+      description:'Το εκπαιδευτικό κανάλι B έχει τέσσερις θέσεις. Βρες την ανάθεση που συμφωνεί με τη διαμόρφωση.',
+      clues:[
+        'Η μονάδα πλαισίου μεταδίδει τελευταία.',
+        'Το Gateway πρέπει να προηγείται της ECU ελέγχου.',
+        'Ο αισθητήρας βρίσκεται χρονικά ανάμεσα στο Gateway και την ECU ελέγχου.'
+      ],
+      solution:[3,0,1,2], channel:'Κανάλι B'
+    },
+    {
+      title:'Κύκλος ελέγχου με διαγνωστικά',
+      description:'Στον τελευταίο εκπαιδευτικό κύκλο συμμετέχουν αισθητήρας, μονάδα πλαισίου, ECU ελέγχου και μονάδα διάγνωσης.',
+      clues:[
+        'Η μονάδα διάγνωσης δεσμεύεται για το τελευταίο slot.',
+        'Η μονάδα πλαισίου πρέπει να μεταδώσει μετά τον αισθητήρα.',
+        'Η ECU ελέγχου μεταδίδει αμέσως μετά τη μονάδα πλαισίου.'
+      ],
+      solution:[0,2,1,5], channel:'Κανάλι B'
+    }
+  ];
 
   // Τα δελτία περιγράφουν επινοημένα περιστατικά — όχι χαρακτηριστικές βλάβες κατασκευαστή.
   // [πρωτόκολλο, τίτλος, σύμπτωμα, επιβεβαιωμένο στοιχείο, επόμενο βήμα, ασφαλές συμπέρασμα]
@@ -170,22 +226,41 @@
     if(index>=total){ finish(total);return; }
     const mission=flexMissions[index];
     answered=false;next.hidden=true;updateStatus(total);
-    stage.innerHTML=`<div class="lab8-grid"><section class="lab8-panel"><span class="micro">ΣΤΑΤΙΚΟΣ ΚΥΚΛΟΣ ${index+1} / ${total}</span><h2>${escapeHTML(mission.title)}</h2><p>${escapeHTML(mission.description)}</p><div class="lab8-evidence"><b>ΕΚΠΑΙΔΕΥΤΙΚΗ ΣΥΜΠΕΡΙΦΟΡΑ</b>${escapeHTML(mission.channel)}. Οι τέσσερις θέσεις παρακάτω ανήκουν στο static segment και έχουν ήδη καθορισμένη διάρκεια. Το παράδειγμα δεν αναπαριστά πλήρη πραγματικό κύκλο.</div><div class="lab8-timeline" aria-label="Θέσεις στατικού κύκλου">${[1,2,3,4].map(i=>`<span data-slot-view="${i}">SLOT ${i}</span>`).join('')}</div><p class="lab8-note">Το static segment επαναλαμβάνεται σε συγχρονισμένους κύκλους. Τα μηνύματα σε πραγματικό σύστημα ακολουθούν την εγκεκριμένη διαμόρφωση του cluster.</p></section><section class="lab8-panel"><span class="micro">ΔΗΜΙΟΥΡΓΙΑ ΠΡΟΓΡΑΜΜΑΤΟΣ</span><h2>Ανάθεσε τις τέσσερις χρονικές θέσεις</h2><div class="lab8-slot-list">${[0,1,2,3].map(i=>`<label><span>Static slot ${i+1}</span><select data-slot="${i}" aria-label="Μονάδα για slot ${i+1}"><option value="">— Επιλογή ECU —</option>${slotOptions.map((name,j)=>`<option value="${j}">${escapeHTML(name)}</option>`).join('')}</select></label>`).join('')}</div><div class="lab8-controls"><button type="button" class="lab8-action" id="lab8-check-slots">Έλεγχος κύκλου</button><button type="button" class="lab8-action" id="lab8-play-slots" hidden>Αναπαραγωγή κύκλου ▶</button></div><div id="lab8-feedback" class="lab8-feedback" role="status" hidden></div></section></div>`;
+    stage.innerHTML=`<div class="lab8-grid"><section class="lab8-panel"><span class="micro">ΣΤΑΤΙΚΟΣ ΚΥΚΛΟΣ ${index+1} / ${total}</span><h2>${escapeHTML(mission.title)}</h2><p>${escapeHTML(mission.description)}</p><div class="lab8-evidence"><b>ΣΤΟΙΧΕΙΑ ΣΧΕΔΙΑΣΜΟΥ · ${escapeHTML(mission.channel)}</b>${mission.clues.map((clue)=>`<div>• ${escapeHTML(clue)}</div>`).join('')}</div><div class="lab8-timeline" aria-label="Θέσεις στατικού κύκλου">${[1,2,3,4].map(i=>`<span data-slot-view="${i}">SLOT ${i}</span>`).join('')}</div><p class="lab8-note">Στο στατικό τμήμα του FlexRay οι χρονικές θέσεις ορίζονται από τη διαμόρφωση. Δεν υπάρχει γενικός κανόνας ότι ένας τύπος ECU μεταδίδει πάντα πρώτος.</p></section><section class="lab8-panel"><span class="micro">ΔΗΜΙΟΥΡΓΙΑ ΠΡΟΓΡΑΜΜΑΤΟΣ</span><h2>Ανάθεσε τις τέσσερις χρονικές θέσεις</h2><p>Διάλεξε τέσσερις διαφορετικές μονάδες. Διάβασε όλα τα στοιχεία και έλεγξε αν η σειρά σου τα ικανοποιεί. Έχεις δύο προσπάθειες.</p><div class="lab8-slot-list">${[0,1,2,3].map(i=>`<label><span>Static slot ${i+1}</span><select data-slot="${i}" aria-label="Μονάδα για slot ${i+1}"><option value="">— Επιλογή ECU —</option>${slotOptions.map((name,j)=>`<option value="${j}">${escapeHTML(name)}</option>`).join('')}</select></label>`).join('')}</div><div class="lab8-controls"><button type="button" class="lab8-action" id="lab8-check-slots">Έλεγχος κύκλου</button><button type="button" class="lab8-action" id="lab8-play-slots" hidden>Αναπαραγωγή κύκλου ▶</button></div><div id="lab8-feedback" class="lab8-feedback" role="status" hidden></div></section></div>`;
     const check=stage.querySelector('#lab8-check-slots');
     const play=stage.querySelector('#lab8-play-slots');
     const selects=[...stage.querySelectorAll('select[data-slot]')];
     const feedback=stage.querySelector('#lab8-feedback');
-    let timer=null;
+    let timer=null, attempts=0;
+    selects.forEach(s=>s.addEventListener('change',()=>{
+      if(!answered){ feedback.hidden=true; feedback.classList.remove('bad'); }
+    }));
     check.addEventListener('click',()=>{
       if(answered)return;
       const values=selects.map(el=>el.value===''?null:Number(el.value));
-      if(values.some(x=>x===null)){feedback.hidden=false;feedback.classList.add('bad');feedback.textContent='Επέλεξε μονάδα και για τις τέσσερις θέσεις πριν από τον έλεγχο.';return;}
+      if(values.some(x=>x===null)){
+        feedback.hidden=false;feedback.classList.add('bad');
+        feedback.textContent='Επέλεξε μονάδα και για τις τέσσερις θέσεις πριν από τον έλεγχο.';
+        return;
+      }
+      if(new Set(values).size!==values.length){
+        feedback.hidden=false;feedback.classList.add('bad');
+        feedback.textContent='Κάθε μονάδα μπορεί να χρησιμοποιηθεί μόνο μία φορά στον συγκεκριμένο εκπαιδευτικό κύκλο.';
+        return;
+      }
+      attempts++;
       const success=values.every((val,i)=>val===mission.solution[i]);
+      if(!success && attempts===1){
+        feedback.hidden=false;feedback.classList.add('bad');
+        feedback.innerHTML='<b>Χρειάζεται επανεξέταση</b>Κάποια χρονική θέση δεν συμφωνεί με τα στοιχεία. Διάβασέ τα ξανά και δοκίμασε δεύτερη φορά. Η λύση δεν εμφανίζεται ακόμη.';
+        check.textContent='Δεύτερος έλεγχος';
+        return;
+      }
       answered=true;
       if(success)score++;
       feedback.hidden=false;
       feedback.classList.toggle('bad',!success);
-      feedback.innerHTML=`<b>${success?'Ο κύκλος διαμορφώθηκε σωστά':'Διόρθωση διαμόρφωσης'}</b>${escapeHTML(success?'Οι τέσσερις θέσεις αντιστοιχούν στην απαιτούμενη ακολουθία.':'Η αναμενόμενη σειρά είναι: '+mission.solution.map(j=>slotOptions[j]).join(' → ')+'.')}`;
+      feedback.innerHTML=`<b>${success?'Σωστή ανάθεση slots':'Ολοκλήρωση δύο προσπαθειών'}</b>${escapeHTML(success?'Η σειρά ικανοποιεί όλους τους περιορισμούς της άσκησης.':'Η σωστή ανάθεση είναι: '+mission.solution.map(j=>slotOptions[j]).join(' → ')+'. Σύγκρινέ την με τα στοιχεία σχεδιασμού.')}`;
       selects.forEach(s=>s.disabled=true);
       check.disabled=true;play.hidden=false;next.hidden=false;
       next.textContent=index===total-1?'Ολοκλήρωση →':'Επόμενη αποστολή →';
@@ -193,10 +268,13 @@
     });
     play.addEventListener('click',()=>{
       if(!answered)return;
-      if(timer) clearInterval(timer);
+      if(timer)clearInterval(timer);
       let n=0;
       const items=[...stage.querySelectorAll('[data-slot-view]')];
-      items.forEach((el,i)=>{el.textContent='SLOT '+(i+1)+' · '+slotOptions[mission.solution[i]];el.classList.remove('ok','active')});
+      items.forEach((el,i)=>{
+        el.textContent='SLOT '+(i+1)+' · '+slotOptions[mission.solution[i]];
+        el.classList.remove('ok','active');
+      });
       items[0].classList.add('active');
       play.disabled=true;
       timer=setInterval(()=>{
@@ -208,6 +286,7 @@
     });
     next.onclick=()=>{if(!answered)return;if(timer)clearInterval(timer);index++;index===total?finish(total):draw();};
   }
+
   function draw() {
     if(mode==='protocols') return index===protocolCases.length ? finish(protocolCases.length) : simpleChoice(protocolCases[index],protocolCases.length);
     if(mode==='topologies') {
