@@ -32,3 +32,14 @@
 .m10-scan-table th{color:#8edbea;}
 .m10-prompt-hint{margin:10px 0;color:#a9c5d3;font-size:12px;line-height:1.6}
 @media(max-width:600px){.m10-port-grid{gap:4px}.m10-pin{font-size:10px}.m10-reader{padding:12px}.m10-reader-screen{font-size:12px}}
+
+
+/* Μάθημα 10 · κάρτα οχήματος για τα περιστατικά βλαβών */
+.m10-scenario-shell{display:grid;gap:14px;margin-top:14px}
+.m10-vehicle-card{margin:0;border:1px solid rgba(78,199,224,.32);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#0d2737,#071824);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.m10-vehicle-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0a1d29}
+.m10-vehicle-fallback{padding:26px 18px;color:#dff7ff;font-weight:700;background:linear-gradient(135deg,#123246,#0a1f2a)}
+.m10-vehicle-fallback small{display:block;margin-top:6px;color:#b8d1de;font-weight:500}
+.m10-vehicle-card figcaption{padding:12px 14px 13px;background:#0c2230;border-top:1px solid rgba(255,255,255,.05)}
+.m10-vehicle-card figcaption strong{display:block;color:#f3fbff;font-size:13px;letter-spacing:.02em}
+.m10-vehicle-card figcaption span{display:block;margin-top:5px;color:#a9c7d6;font-size:11px;line-height:1.55}
