@@ -18,7 +18,7 @@
   const shuffled = input => {let a=[...input];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   // 20 ερωτήσεις ανά δραστηριότητα, 5 σωστές σε κάθε ορατή θέση Α/Β/Γ/Δ.
   const positions=shuffled(Array.from({length:total},(_,i)=>i%4));
-  let caseIndex=0, questionIndex=0, completed=0, score=0, locked=false;
+  let caseIndex=0, questionIndex=0, completed=0, score=0, locked=false, triedWrong=false;
   const evidenceBlock=c=>`<div class="lab11-evidence"><span class="lab11-eyebrow">ΣΤΟΙΧΕΙΑ ΠΕΡΙΣΤΑΤΙΚΟΥ</span><dl class="lab11-evidence-grid">${c.evidence.map(([k,v])=>`<div><dt>${escaped(k)}</dt><dd>${escaped(v)}</dd></div>`).join('')}</dl></div>`;
   const carCard=c=>`<figure class="lab11-car"><div class="lab11-car-media"><img src="${escaped(c.img)}" alt="${escaped(c.model)} — φωτογραφία εκπαιδευτικού περιστατικού" width="1280" height="960" loading="eager" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="lab11-car-fallback" hidden>${escaped(c.model)}<span>Η φωτογραφία δεν φορτώθηκε. Η άσκηση συνεχίζεται κανονικά.</span></div></div><figcaption><strong>${escaped(c.model)}</strong><small>Πραγματική φωτογραφία μοντέλου · υποθετικό περιστατικό</small></figcaption></figure>`;
   const answersFor=q=>{
@@ -32,6 +32,7 @@
     const c=cases[caseIndex], q=c.questions[questionIndex];
     const {options,correctIndex}=answersFor(q);
     locked=false;
+    triedWrong=false;
     next.hidden=true;
     const stepNo=completed+1;
     counter.textContent=`${stepNo} / ${total}`;
@@ -55,22 +56,32 @@
     </div>`;
     work.querySelectorAll('[data-answer]').forEach(button=>button.addEventListener('click',()=>choose(button,correctIndex,q)));
   };
+  // Κάθε λανθασμένη επιλογή μένει σημειωμένη και απενεργοποιείται.
+  // Δεν αποκαλύπτουμε τη λύση και δεν επιτρέπουμε μετάβαση χωρίς σωστή απάντηση.
   const choose=(button,correctIndex,q)=>{
-    if(locked)return;
-    locked=true;
+    if(locked || button.disabled)return;
     const chosen=Number(button.dataset.answer);
     const correct=chosen===correctIndex;
-    completed++;
-    if(correct)score++;
-    work.querySelectorAll('[data-answer]').forEach(b=>{
-      b.disabled=true;
-      if(Number(b.dataset.answer)===correctIndex)b.classList.add('correct');
-      else if(b===button)b.classList.add('wrong');
-    });
     const feedback=document.getElementById('lab11-feedback');
     feedback.hidden=false;
     feedback.classList.toggle('bad',!correct);
-    feedback.innerHTML=`<b>${correct?'Σωστή διαγνωστική σκέψη':'Χρειάζεται επανεξέταση'}</b>${correct?'':`<p>Σωστή επιλογή: <strong>${escaped(q.correctText)}</strong></p>`}<p>${escaped(q.why)}</p>`;
+    if(!correct){
+      triedWrong=true;
+      button.disabled=true;
+      button.classList.add('wrong');
+      feedback.innerHTML='<b>Δεν είναι η σωστή επιλογή</b><p>Διάβασε ξανά τα στοιχεία του περιστατικού και επίλεξε μία από τις υπόλοιπες απαντήσεις.</p>';
+      next.hidden=true;
+      return;
+    }
+    locked=true;
+    completed++;
+    // Η βαθμολογία κρατά τις απαντήσεις που βρέθηκαν με την πρώτη προσπάθεια.
+    if(!triedWrong)score++;
+    work.querySelectorAll('[data-answer]').forEach(b=>{
+      b.disabled=true;
+      if(Number(b.dataset.answer)===correctIndex)b.classList.add('correct');
+    });
+    feedback.innerHTML=`<b>Σωστή διαγνωστική σκέψη</b><p>${escaped(q.why)}</p>`;
     next.hidden=false;
     next.textContent=completed>=total?'Δες το αποτέλεσμα →': questionIndex===0?'Επόμενη ερώτηση →':'Επόμενο αυτοκίνητο →';
     counter.textContent=`${Math.min(completed,total)} / ${total}`;
@@ -79,7 +90,7 @@
   };
   const done=()=>{
     const percent=Math.round(100*score/total);
-    work.innerHTML=`<div class="lab8-panel lab8-result lab11-result"><span class="micro">ΟΛΟΚΛΗΡΩΣΗ ΔΡΑΣΤΗΡΙΟΤΗΤΑΣ</span><h2>Αποτέλεσμα επανάληψης</h2><strong>${score} / ${total}</strong><p>Ποσοστό σωστών αποφάσεων: ${percent}%.</p><p>Στο συνεργείο δεν βιαζόμαστε να αλλάξουμε εξαρτήματα. Παρατηρούμε, μετράμε, συγκρίνουμε και επιβεβαιώνουμε.</p><a href="ergastirio-mathima-11.html">← Πίσω στο Εργαστήριο 11</a><a href="${escaped(location.pathname.split('/').pop())}">Νέα προσπάθεια</a></div>`;
+    work.innerHTML=`<div class="lab8-panel lab8-result lab11-result"><span class="micro">ΟΛΟΚΛΗΡΩΣΗ ΔΡΑΣΤΗΡΙΟΤΗΤΑΣ</span><h2>Αποτέλεσμα επανάληψης</h2><strong>${score} / ${total}</strong><p>Σωστές με την πρώτη προσπάθεια: ${percent}%.</p><p>Στο συνεργείο δεν βιαζόμαστε να αλλάξουμε εξαρτήματα. Παρατηρούμε, μετράμε, συγκρίνουμε και επιβεβαιώνουμε.</p><a href="ergastirio-mathima-11.html">← Πίσω στο Εργαστήριο 11</a><a href="${escaped(location.pathname.split('/').pop())}">Νέα προσπάθεια</a></div>`;
     next.hidden=true;
     counter.textContent=`${total} / ${total}`;
     points.textContent=String(score);
