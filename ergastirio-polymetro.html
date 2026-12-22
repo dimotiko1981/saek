@@ -169,6 +169,27 @@
  .circuit .v7-contact-ring.v7-pulse{animation:none!important}
  .meter .lcd #reading,.reading-mirror #mirrorReading{will-change:auto}
 }
+
+/* V8 — point codes are NOT tied to fixed polarity. Training-only connection wizard. */
+.v8-help-trigger{border:1px solid #6ecbdb;background:linear-gradient(130deg,#114055,#0b3042);color:#e6fbff;padding:11px 15px;border-radius:12px;font-weight:800;cursor:pointer;line-height:1.35;box-shadow:0 6px 16px #01101c44;min-height:44px}
+.v8-help-trigger:hover{border-color:#a1edf3;background:#165169}
+.v8-help-trigger:focus-visible,.v8-step-button:focus-visible{outline:2px solid #ffe08d;outline-offset:3px}
+.v8-connection-panel{padding:16px 18px;margin:12px 0 16px;border:1px solid #55b8ca;border-radius:16px;background:linear-gradient(140deg,#12354a,#0a2737);box-shadow:inset 0 1px 0 #ffffff17,0 12px 30px #020f1980}
+.v8-connection-panel[hidden],.v8-help-trigger[hidden]{display:none!important}
+.v8-help-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.v8-help-kicker{font-size:10px;font-weight:900;letter-spacing:.13em;color:#83ebf4}
+.v8-help-counter{font-size:11px;border:1px solid #3c7286;padding:6px 10px;border-radius:999px;color:#c6ecf5}
+.v8-help-title{font-size:18px;font-weight:850;margin:10px 0 6px;color:#f5fbff}
+.v8-help-copy{font-size:13px;line-height:1.7;color:#c7e4f1;margin:0 0 8px}
+.v8-help-note{font-size:11px;line-height:1.6;color:#9bbfcb;margin:0}
+.v8-help-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:15px}
+.v8-step-button{border:1px solid #4e8da3;border-radius:10px;background:#0d3446;color:#e3faff;padding:10px 13px;font:800 12px Manrope,Arial,sans-serif;cursor:pointer;min-height:43px}
+.v8-step-button.main{background:#087f9b;border-color:#80dce5;color:#fff}
+.v8-step-button:disabled{opacity:.42;cursor:not-allowed}
+.v8-help-focus{outline:3px solid #ffc96a!important;outline-offset:3px!important;box-shadow:0 0 0 5px #f4c65628,0 0 23px #ffd36b66!important;position:relative;z-index:5}
+.circuit .point.v8-help-focus{z-index:6}
+@media (max-width:480px){.v8-connection-panel{padding:13px}.v8-help-title{font-size:16px}.v8-help-controls{gap:6px}.v8-step-button{font-size:11px;padding:9px 10px}}
+@media (prefers-reduced-motion:no-preference){.v8-help-focus{animation:v8-help-glow 1.7s ease-in-out infinite alternate}@keyframes v8-help-glow{from{filter:brightness(.92)}to{filter:brightness(1.15)}}}
 </style></head><body><header class="lab8-header"><div><small>ΔΙΚΤΥΑ ΚΑΙ ΕΠΙΚΟΙΝΩΝΙΑ ΟΧΗΜΑΤΩΝ</small><strong>Μάθε το πολύμετρο</strong></div><a id="back" class="saek-common-back-link" href="index.html">← Πίσω</a></header><main class="lab8-main"><section id="home" class="lab8-panel home-grid"><div><span class="lab8-kicker">ΕΙΚΟΝΙΚΟ ΕΡΓΑΣΤΗΡΙΟ · ΗΛΕΚΤΡΙΚΕΣ ΜΕΤΡΗΣΕΙΣ</span><h1>Μάθε το<br><em>πολύμετρο</em></h1><p>Χρησιμοποίησε ένα λειτουργικό εικονικό πολύμετρο: επίλεξε κλίμακα, σύνδεσε τους ακροδέκτες στις σωστές υποδοχές και σημεία του κυκλώματος, διάβασε την ένδειξη και βγάλε συμπέρασμα.</p><div class="home-facts"><div><b>12</b><span>πρακτικές ασκήσεις</span></div><div><b>2</b><span>τρόποι λειτουργίας</span></div><div><b>V · Ω · A</b><span>τάση, αντίσταση, ρεύμα</span></div></div><div class="home-modes"><button type="button" class="lab8-choice intro-launch" id="introOpen"><strong>Ξεκίνα εδώ · Γνώρισε το πολύμετρο →</strong><small>4 διαδραστικά μαθήματα · σύμβολα, κλίμακες, συνδέσεις και ενδείξεις.</small></button><button class="lab8-choice" data-start="training"><strong>01 · Εκπαίδευση →</strong><small>Με καθοδήγηση και δυνατότητα διόρθωσης.</small></button><button class="lab8-choice" data-start="exam"><strong>02 · Αξιολόγηση →</strong><small>Χωρίς βοήθεια · μία οριστική απάντηση ανά άσκηση.</small></button></div><p class="lab8-note">Εκπαιδευτικό μοντέλο χαμηλής τάσης 12 V. Οι ενδείξεις είναι υποθετικές και αφορούν τα συγκεκριμένα σενάρια, όχι προδιαγραφές πραγματικού οχήματος.</p></div><div class="mini-guide"><div><span class="guide-symbol" aria-hidden="true">V⎓</span><strong>V ⎓ · Τάση DC</strong><span>Σύνδεση παράλληλα, με ενεργοποιημένο κύκλωμα όταν απαιτείται.</span></div><div><span class="guide-symbol" aria-hidden="true">Ω</span><strong>Ω · Αντίσταση</strong><span>Μόνο σε κύκλωμα χωρίς τροφοδοσία, με απομόνωση του στοιχείου όπου χρειάζεται.</span></div><div><span class="guide-symbol" aria-hidden="true">♪</span><strong>🔔 · Συνέχεια</strong><span>Έλεγχος αγωγού ή ασφάλειας χωρίς τάση.</span></div><div><span class="guide-symbol" aria-hidden="true">A</span><strong>A ⎓ · Ρεύμα</strong><span>Σε σειρά, στη σωστή υποδοχή και κλίμακα. Ποτέ παράλληλα στην πηγή.</span></div><div><span class="guide-symbol" aria-hidden="true">V~</span><strong>V ~ · Εναλλασσόμενη τάση</strong><span>Μέτρηση AC σε εκπαιδευτικό παράδειγμα κυμάτωσης.</span></div></div></section><section id="introCourse" hidden aria-labelledby="introTitle">
 <div class="lab8-heading intro-heading"><div><span class="lab8-kicker">ΠΡΟΕΤΟΙΜΑΣΙΑ · 4 ΔΙΑΔΡΑΣΤΙΚΑ ΜΑΘΗΜΑΤΑ</span><h1 id="introTitle" tabindex="-1">Γνώρισε το πολύμετρο</h1><p>Μάθε πρώτα τη λειτουργία του οργάνου και μετά πέρασε στις διαγνωστικές ασκήσεις.</p></div><div class="lab8-total"><div>Μαθήματα <b id="introCount">0 / 4</b></div></div></div>
 <div class="lab8-track"><span id="introBar"></span></div><nav id="introNav" class="intro-nav" aria-label="Επιλογή εισαγωγικού μαθήματος"></nav>
@@ -187,7 +208,13 @@
  <span class="v6-measure-mark">ΒΑΣΙΚΟΣ ΚΑΝΟΝΑΣ</span>
 </div>
 <div class="power-row"><span>Κατάσταση κυκλώματος</span><button id="power" class="lab8-choice"></button><button id="gap" class="lab8-choice" hidden></button></div><div class="probe-toolbar circuit-probes"><button class="probe" data-probe="black" draggable="true"><i></i>Μαύρη ακίδα</button><button class="probe red" data-probe="red" draggable="true"><i></i>Κόκκινη ακίδα</button></div><div id="selectedLead" class="selected-lead"></div><div class="v7-contact-status" id="v7ContactStatus" data-state="waiting" role="status" aria-live="polite">Επίλεξε ακίδα και άγγιξε ένα σημείο μέτρησης.</div>
-<div class="assist-toolbar"><span class="assist-eyebrow"><i class="assist-dot" aria-hidden="true"></i>ΕΡΓΑΛΕΙΑ ΟΠΤΙΚΗΣ ΚΑΘΟΔΗΓΗΣΗΣ</span><button type="button" class="assist-toggle" id="targetAssist" aria-pressed="false" hidden>◎ Δείξε σημεία-στόχους</button></div>
+<div class="assist-toolbar"><span class="assist-eyebrow"><i class="assist-dot" aria-hidden="true"></i>ΕΡΓΑΛΕΙΑ ΟΠΤΙΚΗΣ ΚΑΘΟΔΗΓΗΣΗΣ</span><button type="button" class="assist-toggle" id="targetAssist" aria-pressed="false" hidden>◎ Δείξε σημεία-στόχους</button><button type="button" class="v8-help-trigger" id="v8ShowConnection" aria-controls="v8ConnectionPanel" aria-expanded="false" hidden>✦ Δείξε μου τη σύνδεση</button></div>
+<div class="v8-connection-panel" id="v8ConnectionPanel" hidden aria-live="polite" aria-label="Οδηγός σύνδεσης ακίδων">
+<div class="v8-help-top"><span class="v8-help-kicker">ΕΚΠΑΙΔΕΥΣΗ · ΒΗΜΑ–ΒΗΜΑ</span><span class="v8-help-counter" id="v8HelpCounter">1 / 6</span></div>
+<h3 class="v8-help-title" id="v8HelpTitle">Πριν από τη μέτρηση</h3>
+<p class="v8-help-copy" id="v8HelpCopy"></p>
+<p class="v8-help-note">Η καθοδήγηση δεν συνδέει αυτόματα τις ακίδες και δεν καταχωρίζει απαντήσεις. Εκτέλεσε εσύ κάθε βήμα.</p>
+<div class="v8-help-controls"><button type="button" class="v8-step-button" id="v8HelpPrevious">← Προηγούμενο</button><button type="button" class="v8-step-button" id="v8HelpClose">Κλείσιμο</button><button type="button" class="v8-step-button main" id="v8HelpNext">Επόμενο →</button></div></div>
 <p class="assist-note" id="targetAssistNote" hidden></p>
 <div class="circuit" id="circuit"></div>
 <div class="connection-monitor" id="connectionMonitor" aria-label="Ζωντανή κατάσταση σύνδεσης"><div class="monitor-heading"><strong>ΕΛΕΓΧΟΣ ΣΥΝΔΕΣΗΣ</strong><span class="monitor-live">LIVE</span></div>
@@ -220,11 +247,16 @@ const ranges=[['off','OFF',0,0],['dc2','2 V ⎓',2,-40],['dc20','20 V ⎓',20,-8
 ranges.forEach((r,i)=>{const a=i*360/ranges.length;const rad=a*Math.PI/180;const b=document.createElement('button');b.type='button';b.className='range';b.dataset.range=r[0];b.textContent=r[1];b.style.left=(50+42*Math.sin(rad))+'%';b.style.top=(50-42*Math.cos(rad))+'%';b.setAttribute('aria-label',r[1]);b.addEventListener('click',()=>{s.range=r[0];update()});$('dialArea').append(b);r[3]=a;});
 const rangeGroups=[['Ενεργοποίηση',['off']],['Συνεχής τάση',['dc2','dc20','dc200']],['Εναλλ. τάση',['ac2','ac20']],['Αντίσταση',['ohm200','ohm2k','ohm20k']],['Συνέχεια',['cont']],['Ρεύμα DC',['amp10']]];for(const [title,ids] of rangeGroups){const group=document.createElement('div');group.className='range-group';const label=document.createElement('span');label.textContent=title;const opts=document.createElement('div');opts.className='range-options';for(const id of ids){const b=document.createElement('button');b.type='button';b.className='range-option';b.dataset.range=id;b.textContent=id==='cont'?'♪ BEEP':ranges.find(r=>r[0]===id)[1];b.onclick=()=>{s.range=id;update()};opts.append(b)}group.append(label,opts);$('rangeBank').append(group)}
 let s={};const jackNames=['10A','COM','VΩ'];for(const j of jackNames){const b=document.createElement('button');b.className='jack';b.dataset.jack=j;b.innerHTML='<span>'+j+'</span><span class="socket"></span>';b.addEventListener('click',()=>assignJack(s.selected,j));b.addEventListener('dragover',e=>e.preventDefault());b.addEventListener('drop',e=>{e.preventDefault();assignJack(e.dataTransfer.getData('text/plain'),j)});$('jacks').append(b)}
+// Physical nodes remain fixed and technically meaningful; their *visible* A/B/C/D
+// identifiers vary between exercises. Never derive polarity from a letter.
+const v8CodeLayouts=['BA','AB','BCA','BA','CDAB','AB','BA','CAB','BCA','BA','BA','AB'];
+function v8PointLabel(id,index=s.index){const p='ABCD'.indexOf(id);const layout=v8CodeLayouts[index]||'ABCD';return p<0?id:(layout[p]||id)}
+function v8RemapHint(text){const gr={'Α':'A','Β':'B','Γ':'C','Δ':'D'};return text.replace(/(?<![\p{L}\p{N}])[A-DΑΒΓΔ](?![\p{L}\p{N}])/gu,id=>v8PointLabel(gr[id]||id))}
 const current=()=>cases[s.index];
 function start(mode){$('introCourse').hidden=true;s={mode,index:0,score:0,results:[]};$('home').hidden=true;$('result').hidden=true;$('lab').hidden=false;resetCase();window.scrollTo(0,0)}
 function home(){ $('introCourse').hidden=true; $('lab').hidden=true;$('result').hidden=true;$('home').hidden=false;window.scrollTo(0,0);}
 $('back').addEventListener('click',e=>{if($('home').hidden){e.preventDefault();home()}});document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>start(b.dataset.start));$('restart').onclick=home;$('print').onclick=()=>window.print();
-function resetCase(){const c=current();v7ContactMessage('Επίλεξε ακίδα και άγγιξε ένα σημείο μέτρησης.','black','waiting');Object.assign(s,{range:'off',jacks:{black:'COM',red:'VΩ'},probes:{black:null,red:null},selected:'black',power:!!c.initialPower,gapOpen:false,guideTargets:false,recorded:null,locked:false,attempts:0,firstAnswer:null,chosen:null});$('modeLabel').textContent=s.mode==='training'?'ΕΚΠΑΙΔΕΥΣΗ · ΜΕ ΚΑΘΟΔΗΓΗΣΗ':'ΑΞΙΟΛΟΓΗΣΗ · ΧΩΡΙΣ ΒΟΗΘΕΙΑ';$('caseTitle').textContent=c.title;$('caseDesc').textContent=c.desc;$('count').textContent=(s.index+1)+' / '+cases.length;$('score').textContent=s.score;$('progress').style.width=(s.index/cases.length*100)+'%';$('taskTitle').textContent=c.component;$('taskText').textContent=c.desc;$('hint').textContent=c.hint;$('hintBox').hidden=s.mode==='exam';$('feedback').hidden=true;$('next').hidden=true;$('next').textContent=s.index===cases.length-1?'Αποτελέσματα →':'Επόμενη άσκηση →';$('recorded').textContent='Δεν έχει καταχωριστεί έγκυρη μέτρηση.';$('answers').replaceChildren();c.choices.forEach((answer,i)=>{const b=document.createElement('button');b.className='lab8-choice';b.textContent=String.fromCharCode(65+i)+'. '+answer;b.disabled=true;b.onclick=()=>choose(i,b);$('answers').append(b)});drawCircuit();update()}
+function resetCase(){const c=current();v7ContactMessage('Επίλεξε ακίδα και άγγιξε ένα σημείο μέτρησης.','black','waiting');Object.assign(s,{range:'off',jacks:{black:'COM',red:'VΩ'},probes:{black:null,red:null},selected:'black',power:!!c.initialPower,gapOpen:false,guideTargets:false,v8HelpOpen:false,v8HelpStep:0,recorded:null,locked:false,attempts:0,firstAnswer:null,chosen:null});$('modeLabel').textContent=s.mode==='training'?'ΕΚΠΑΙΔΕΥΣΗ · ΜΕ ΚΑΘΟΔΗΓΗΣΗ':'ΑΞΙΟΛΟΓΗΣΗ · ΧΩΡΙΣ ΒΟΗΘΕΙΑ';$('caseTitle').textContent=c.title;$('caseDesc').textContent=c.desc;$('count').textContent=(s.index+1)+' / '+cases.length;$('score').textContent=s.score;$('progress').style.width=(s.index/cases.length*100)+'%';$('taskTitle').textContent=c.component;$('taskText').textContent=c.desc;$('hint').textContent=v8RemapHint(c.hint);$('hintBox').hidden=s.mode==='exam';$('feedback').hidden=true;$('next').hidden=true;$('next').textContent=s.index===cases.length-1?'Αποτελέσματα →':'Επόμενη άσκηση →';$('recorded').textContent='Δεν έχει καταχωριστεί έγκυρη μέτρηση.';$('answers').replaceChildren();c.choices.forEach((answer,i)=>{const b=document.createElement('button');b.className='lab8-choice';b.textContent=String.fromCharCode(65+i)+'. '+answer;b.disabled=true;b.onclick=()=>choose(i,b);$('answers').append(b)});drawCircuit();update()}
 const nodePositions={battery:[[24,48],[76,48]],fuse:[[20,37],[80,37],[80,82]],relay:[[18,34],[18,75],[82,34],[82,75]],wire:[[18,50],[82,50]],resistor:[[18,50],[82,50]],sensor:[[16,29],[16,74],[84,50]],ground:[[72,55],[72,83],[28,22]],can:[[14,30],[14,70]],current:[[35,24],[65,24]]};
 function svgFor(c){
  // V6: true functional symbols, with point coordinates shared with the component view.
@@ -404,7 +436,7 @@ function setViewMode(next){
  drawCircuit();update();
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setViewMode(b.dataset.view)));
-function drawCircuit(){const c=current();$('circuit').innerHTML=viewMode==='component'?physicalSvgFor(c):svgFor(c);$('labels').replaceChildren();c.points.forEach((name,i)=>{const id='ABCD'[i];const [x,y]=nodePositions[c.kind][i];const b=document.createElement('button');b.type='button';b.className='point';b.dataset.point=id;b.title='Σημείο '+id+' · '+name;b.style.left=x+'%';b.style.top=y+'%';b.textContent=id;b.setAttribute('aria-label',id+' · '+name);b.onclick=()=>assignPoint(s.selected,id);b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();assignPoint(e.dataTransfer.getData('text/plain'),id)};$('circuit').append(b);const l=document.createElement('button');l.type='button';l.className='terminal-card';l.dataset.terminal=id;l.innerHTML='<b>'+id+'</b><span>'+name+'</span>';l.onclick=()=>assignPoint(s.selected,id);$('labels').append(l)});}
+function drawCircuit(){const c=current();$('circuit').innerHTML=viewMode==='component'?physicalSvgFor(c):svgFor(c);$('labels').replaceChildren();c.points.forEach((name,i)=>{const id='ABCD'[i];const [x,y]=nodePositions[c.kind][i];const b=document.createElement('button');b.type='button';b.className='point';b.dataset.point=id;b.title='Σημείο '+v8PointLabel(id)+' · '+name;b.style.left=x+'%';b.style.top=y+'%';b.textContent=v8PointLabel(id);b.setAttribute('aria-label','Σημείο '+v8PointLabel(id)+' · '+name);b.onclick=()=>assignPoint(s.selected,id);b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();assignPoint(e.dataTransfer.getData('text/plain'),id)};$('circuit').append(b);const l=document.createElement('button');l.type='button';l.className='terminal-card';l.dataset.terminal=id;l.innerHTML='<b>'+v8PointLabel(id)+'</b><span>'+name+'</span>';l.onclick=()=>assignPoint(s.selected,id);$('labels').append(l)});}
 function validLead(lead){return lead==='black'||lead==='red'}
 function assignPoint(lead,p){
  if(!validLead(lead)||s.locked||!p)return;
@@ -413,7 +445,7 @@ function assignPoint(lead,p){
  update();
  if(changed){
   const c=current(),pointName=c.points['ABCD'.indexOf(p)]||p;
-  v7ContactMessage((lead==='red'?'Κόκκινη':'Μαύρη')+' ακίδα → '+p+' · '+pointName,lead,'moving');
+  v7ContactMessage((lead==='red'?'Κόκκινη':'Μαύρη')+' ακίδα → '+v8PointLabel(p)+' · '+pointName,lead,'moving');
   const val=measure();
   // The continuity beep belongs to the physical connection, not to the grading button.
   if(s.range==='cont'&&val.valid&&val.n!==null&&val.n<30)beep();
@@ -428,9 +460,65 @@ const principle=c.mode==='amp'?['A','Ρεύμα · Σύνδεση σε σειρ�
 (c.mode==='ohm'||c.mode==='cont')?['Ω','Αντίσταση / συνέχεια · Χωρίς τάση','Απομόνωσε και απενεργοποίησε το κύκλωμα πριν τη μέτρηση.']:
 (c.mode==='ac')?['V~','Εναλλασσόμενη τάση · Παράλληλα','Επιλέγουμε AC και μετράμε τη διαφορά δυναμικού.']:
 ['V⎓','Συνεχής τάση · Παράλληλα','Μετράμε τη διαφορά δυναμικού στα δύο σημεία.'];
-$('v6PrincipleSymbol').textContent=principle[0];$('v6PrincipleTitle').textContent=principle[1];$('v6PrincipleDetail').textContent=principle[2];$('dial').style.setProperty('--angle',r[3]+'deg');document.querySelectorAll('[data-range]').forEach(b=>{b.classList.toggle('active',b.dataset.range===s.range);b.disabled=s.locked;b.setAttribute('aria-pressed',String(b.dataset.range===s.range))});document.querySelectorAll('[data-jack]').forEach(b=>{b.disabled=s.locked;const socket=b.querySelector('.socket');socket.className='socket'+(s.jacks.black===b.dataset.jack?' black':s.jacks.red===b.dataset.jack?' red':'')});document.querySelectorAll('[data-probe]').forEach(b=>{b.classList.toggle('active',s.selected===b.dataset.probe);b.setAttribute('aria-pressed',String(s.selected===b.dataset.probe));b.disabled=s.locked});document.querySelectorAll('[data-point]').forEach(b=>{b.className='point'+(s.probes.red===b.dataset.point&&s.probes.black===b.dataset.point?' both':s.probes.red===b.dataset.point?' red':s.probes.black===b.dataset.point?' black':'');b.disabled=s.locked;const guideOn=s.mode==='training'&&s.guideTargets&&c.pair.includes(b.dataset.point);if(guideOn)b.dataset.guide=(c.mode==='dc'||c.mode==='ac'||c.mode==='amp')?(b.dataset.point===c.pair[0]?'red':'black'):'pair';else delete b.dataset.guide;});renderConnections();$('power').textContent=(c.powerLabel||(c.kind==='battery'?'Ανάφλεξη':'Τροφοδοσία'))+': '+(s.power?'ON':'OFF');$('power').classList.toggle('on',s.power);$('power').disabled=s.locked;$('gap').hidden=!c.gap;$('gap').textContent='Γέφυρα: '+(s.gapOpen?'ΑΝΟΙΚΤΗ':'ΚΛΕΙΣΤΗ');$('gap').disabled=s.locked;$('clearProbes').disabled=s.locked;$('record').disabled=s.locked||(s.mode==='exam'&&!!s.recorded);const val=measure();const mode=s.range.replace(/\d.*$/,'');const modeNames={dc:'DC · V',ac:'AC · V',ohm:'Ω · ΑΝΤΙΣΤΑΣΗ',cont:'ΣΥΝΕΧΕΙΑ',amp:'DC · A',off:'ΕΠΙΛΟΓΗ ΚΛΙΜΑΚΑΣ'};$('lcdMode').textContent=modeNames[mode]||modeNames.off;const lcdState=val.kind==='warn'?'● ΠΡΟΣΟΧΗ':val.valid?'● ΕΤΟΙΜΟ':s.range==='off'?'● ΑΝΑΜΟΝΗ':'● ΕΛΕΓΧΟΣ';$('lcdState').textContent=lcdState;document.querySelector('.meter').dataset.state=val.kind==='warn'?'warn':val.valid?'ready':s.range==='off'?'off':'active';v7UpdateLCD(val);$('unit').textContent=val.unit;$('mirrorUnit').textContent=val.unit;$('decisionGuide').textContent=s.recorded?.valid?'Επίλεξε τη σωστή ερμηνεία της μέτρησής σου.':'Καταχώρισε πρώτα μια μέτρηση για να ενεργοποιηθούν οι απαντήσεις.';$('status').textContent=val.message;$('status').className='setup-status'+(val.kind==='warn'?' warn':'');renderMonitor(val);}
+$('v6PrincipleSymbol').textContent=principle[0];$('v6PrincipleTitle').textContent=principle[1];$('v6PrincipleDetail').textContent=principle[2];$('dial').style.setProperty('--angle',r[3]+'deg');document.querySelectorAll('[data-range]').forEach(b=>{b.classList.toggle('active',b.dataset.range===s.range);b.disabled=s.locked;b.setAttribute('aria-pressed',String(b.dataset.range===s.range))});document.querySelectorAll('[data-jack]').forEach(b=>{b.disabled=s.locked;const socket=b.querySelector('.socket');socket.className='socket'+(s.jacks.black===b.dataset.jack?' black':s.jacks.red===b.dataset.jack?' red':'')});document.querySelectorAll('[data-probe]').forEach(b=>{b.classList.toggle('active',s.selected===b.dataset.probe);b.setAttribute('aria-pressed',String(s.selected===b.dataset.probe));b.disabled=s.locked});document.querySelectorAll('[data-point]').forEach(b=>{b.className='point'+(s.probes.red===b.dataset.point&&s.probes.black===b.dataset.point?' both':s.probes.red===b.dataset.point?' red':s.probes.black===b.dataset.point?' black':'');b.disabled=s.locked;const guideOn=s.mode==='training'&&s.guideTargets&&c.pair.includes(b.dataset.point);if(guideOn)b.dataset.guide=(c.mode==='dc'||c.mode==='ac'||c.mode==='amp')?(b.dataset.point===c.pair[0]?'red':'black'):'pair';else delete b.dataset.guide;});renderConnections();$('power').textContent=(c.powerLabel||(c.kind==='battery'?'Ανάφλεξη':'Τροφοδοσία'))+': '+(s.power?'ON':'OFF');$('power').classList.toggle('on',s.power);$('power').disabled=s.locked;$('gap').hidden=!c.gap;$('gap').textContent='Γέφυρα: '+(s.gapOpen?'ΑΝΟΙΚΤΗ':'ΚΛΕΙΣΤΗ');$('gap').disabled=s.locked;$('clearProbes').disabled=s.locked;$('record').disabled=s.locked||(s.mode==='exam'&&!!s.recorded);const val=measure();const mode=s.range.replace(/\d.*$/,'');const modeNames={dc:'DC · V',ac:'AC · V',ohm:'Ω · ΑΝΤΙΣΤΑΣΗ',cont:'ΣΥΝΕΧΕΙΑ',amp:'DC · A',off:'ΕΠΙΛΟΓΗ ΚΛΙΜΑΚΑΣ'};$('lcdMode').textContent=modeNames[mode]||modeNames.off;const lcdState=val.kind==='warn'?'● ΠΡΟΣΟΧΗ':val.valid?'● ΕΤΟΙΜΟ':s.range==='off'?'● ΑΝΑΜΟΝΗ':'● ΕΛΕΓΧΟΣ';$('lcdState').textContent=lcdState;document.querySelector('.meter').dataset.state=val.kind==='warn'?'warn':val.valid?'ready':s.range==='off'?'off':'active';v7UpdateLCD(val);$('unit').textContent=val.unit;$('mirrorUnit').textContent=val.unit;$('decisionGuide').textContent=s.recorded?.valid?'Επίλεξε τη σωστή ερμηνεία της μέτρησής σου.':'Καταχώρισε πρώτα μια μέτρηση για να ενεργοποιηθούν οι απαντήσεις.';$('status').textContent=val.message;$('status').className='setup-status'+(val.kind==='warn'?' warn':'');renderMonitor(val);v8RenderHelp();}
 
 // V5 — keep the assistance optional and hidden throughout assessment.
+// V8: a training-only step-by-step guide, intentionally separate from grading.
+function v8Steps(){
+ const c=current(),isAmp=c.mode==='amp',resistive=c.mode==='ohm'||c.mode==='cont';
+ const range=c.mode==='dc'?(c.kind==='ground'?'2 V ⎓':'20 V ⎓'):c.mode==='ac'?'2 V ~':isAmp?'10 A ⎓':c.mode==='cont'?'♪ Συνέχεια':c.value>200?'20 kΩ':'200 Ω';
+ const rangeId=c.mode==='dc'?(c.kind==='ground'?'dc2':'dc20'):c.mode==='ac'?'ac2':isAmp?'amp10':c.mode==='cont'?'cont':c.value>200?'ohm20k':'ohm200';
+ const powerLabel=c.powerLabel||(c.kind==='battery'?'Ανάφλεξη':'Τροφοδοσία');
+ const a=v8PointLabel(c.pair[0]),b=v8PointLabel(c.pair[1]);
+ const ai='ABCD'.indexOf(c.pair[0]),bi='ABCD'.indexOf(c.pair[1]);
+ const black='Σύνδεσε τη ΜΑΥΡΗ ακίδα στο σημείο '+b+' — '+c.points[bi]+'.';
+ const red='Σύνδεσε την ΚΟΚΚΙΝΗ ακίδα στο σημείο '+a+' — '+c.points[ai]+'.';
+ let first='Για να συνδέσεις με ασφάλεια τις ακίδες, ξεκίνα με '+powerLabel+': OFF.';
+ if(c.kind==='battery'&&!c.power)first+=' Η μπαταρία διατηρεί τάση ακόμη και με κλειστή ανάφλεξη.';
+ if(isAmp)first+=' Άνοιξε τη ΓΕΦΥΡΑ όσο η τροφοδοσία είναι OFF. Το αμπερόμετρο τοποθετείται ΣΕ ΣΕΙΡΑ.';
+ if(resistive)first+=' Για Ω/συνέχεια η τροφοδοσία ΠΑΡΑΜΕΝΕΙ OFF και το εξάρτημα απομονώνεται όπου απαιτείται.';
+ const jack='Μαύρο βύσμα στην COM και κόκκινο βύσμα στην '+(isAmp?'10A':'VΩ')+'. Πρόσεχε: η 10A επιλέγεται ΜΟΝΟ για ρεύμα.';
+ const last=(c.power?'Τώρα ενεργοποίησε '+powerLabel+': ON. ':'Διατήρησε '+powerLabel+': OFF. ')+(isAmp?'Η γέφυρα πρέπει να είναι ΑΝΟΙΚΤΗ. ':'')+'Διάβασε την ένδειξη και πάτησε «Καταχώριση μέτρησης».';
+ return [
+  {title:'Ασφαλής κατάσταση κυκλώματος',copy:first,focus:'power'},
+  {title:'Επιλογή σωστής κλίμακας',copy:'Στον επιλογέα του πολυμέτρου διάλεξε '+range+'.',focus:'range',rangeId},
+  {title:'Σωστές υποδοχές οργάνου',copy:jack,focus:'jacks'},
+  {title:'Τοποθέτηση μαύρης ακίδας',copy:black+(resistive?' Σε αντίσταση/συνέχεια η σειρά των δύο ακίδων μπορεί να αντιστραφεί.':''),focus:'black',pointId:c.pair[1]},
+  {title:'Τοποθέτηση κόκκινης ακίδας',copy:red+(c.mode==='ac'?' Στην AC μέτρηση το πρόσημο δεν έχει σημασία.':''),focus:'red',pointId:c.pair[0]},
+  {title:'Ανάγνωση και καταχώριση',copy:last,focus:c.power?'power':'record'}
+ ];
+}
+function v8RenderHelp(){
+ const allowed=s.mode==='training'&&!s.locked;
+ const trigger=$('v8ShowConnection'),panel=$('v8ConnectionPanel');
+ trigger.hidden=!allowed;
+ const open=allowed&&!!s.v8HelpOpen;
+ panel.hidden=!open;
+ trigger.setAttribute('aria-expanded',String(open));
+ document.querySelectorAll('.v8-help-focus').forEach(el=>el.classList.remove('v8-help-focus'));
+ if(!open)return;
+ const steps=v8Steps(),pos=Math.max(0,Math.min(steps.length-1,s.v8HelpStep||0)),step=steps[pos];
+ $('v8HelpCounter').textContent=(pos+1)+' / '+steps.length;
+ $('v8HelpTitle').textContent=step.title;
+ $('v8HelpCopy').textContent=step.copy;
+ $('v8HelpPrevious').disabled=pos===0;
+ $('v8HelpNext').textContent=pos===steps.length-1?'Ολοκλήρωση ✓':'Επόμενο →';
+ let elems=[];
+ switch(step.focus){
+  case 'power':elems=[$('power'),...((current().gap&&pos===0)?[$('gap')]:[])];break;
+  case 'range':elems=[...document.querySelectorAll('[data-range="'+step.rangeId+'"]')];break;
+  case 'jacks':elems=[...document.querySelectorAll('[data-jack="COM"],[data-jack="'+(current().mode==='amp'?'10A':'VΩ')+'"]')];break;
+  case 'black':elems=[...document.querySelectorAll('[data-probe="black"],[data-point="'+step.pointId+'"],[data-terminal="'+step.pointId+'"]')];break;
+  case 'red':elems=[...document.querySelectorAll('[data-probe="red"],[data-point="'+step.pointId+'"],[data-terminal="'+step.pointId+'"]')];break;
+  case 'record':elems=[$('record')];break;
+ }
+ elems.filter(Boolean).forEach(el=>el.classList.add('v8-help-focus'));
+}
+$('v8ShowConnection').addEventListener('click',()=>{if(s.mode!=='training'||s.locked)return;s.v8HelpOpen=!s.v8HelpOpen;s.v8HelpStep=0;v8RenderHelp()});
+$('v8HelpPrevious').addEventListener('click',()=>{s.v8HelpStep=Math.max(0,s.v8HelpStep-1);v8RenderHelp()});
+$('v8HelpNext').addEventListener('click',()=>{if(s.v8HelpStep>=5){s.v8HelpOpen=false;s.v8HelpStep=0}else s.v8HelpStep++;v8RenderHelp()});
+$('v8HelpClose').addEventListener('click',()=>{s.v8HelpOpen=false;v8RenderHelp()});
+
 $('targetAssist').addEventListener('click',()=>{
  if(s.mode!=='training'||s.locked)return;
  s.guideTargets=!s.guideTargets;
@@ -449,7 +537,7 @@ function renderMonitor(val){
  const showRange=mode==='off'?'OFF':selectedRange?(selectedRange[1].replace(/\s+/g,' ')):'—';
  fill('monitorRange',showRange,mode==='off'?'waiting':'ok');
  fill('monitorJack',(s.jacks.black||'—')+' / '+(s.jacks.red||'—'),mode==='off'?'waiting':jackOk?'ok':'warn');
- fill('monitorContact',count===2?(s.probes.red+' · '+s.probes.black):count+' / 2',different?'ok':count===2?'warn':'waiting');
+ fill('monitorContact',count===2?(v8PointLabel(s.probes.red)+' · '+v8PointLabel(s.probes.black)):count+' / 2',different?'ok':count===2?'warn':'waiting');
  fill('monitorPower',powerLabel+' '+(s.power?'ON':'OFF'),(s.power||c.kind==='battery')?'ok':'waiting');
  const assistant=$('targetAssist');assistant.hidden=isExam;assistant.disabled=!!s.locked;
  assistant.setAttribute('aria-pressed',String(!isExam&&!!s.guideTargets));
@@ -458,7 +546,7 @@ function renderMonitor(val){
  if(!note.hidden){
   const [a,b]=c.pair;
   const ai='ABCD'.indexOf(a),bi='ABCD'.indexOf(b);
-  note.textContent=(c.mode==='dc'||c.mode==='ac'||c.mode==='amp')?('Στόχοι εξάσκησης: ΚΟΚΚΙΝΗ ακίδα στο '+a+' ('+c.points[ai]+') · ΜΑΥΡΗ στο '+b+' ('+c.points[bi]+').'):('Στόχοι εξάσκησης: σημεία '+a+' και '+b+' ('+c.points[ai]+' / '+c.points[bi]+'). Για Ω ή συνέχεια η σειρά των ακίδων δεν έχει πολικότητα.');
+  note.textContent=(c.mode==='dc'||c.mode==='ac'||c.mode==='amp')?('Στόχοι εξάσκησης: ΚΟΚΚΙΝΗ ακίδα στο '+v8PointLabel(a)+' ('+c.points[ai]+') · ΜΑΥΡΗ στο '+v8PointLabel(b)+' ('+c.points[bi]+').'):('Στόχοι εξάσκησης: σημεία '+v8PointLabel(a)+' και '+v8PointLabel(b)+' ('+c.points[ai]+' / '+c.points[bi]+'). Για Ω ή συνέχεια η σειρά των ακίδων δεν έχει πολικότητα.');
  }
  const unsafe=val.kind==='warn'&&(/Μη ασφαλής|Λανθασμένες υποδοχές/.test(val.message));
  const reversed=mode==='dc'&&val.n!==null&&Number.isFinite(val.n)&&val.n<0;
@@ -531,7 +619,7 @@ function v7PulseContact(motion,lead,id){
  void ring.getBoundingClientRect();
  if(!v7ReduceMotion())ring.classList.add('v7-pulse');
  const name=current().points['ABCD'.indexOf(id)]||id;
- v7ContactMessage((lead==='red'?'Κόκκινη':'Μαύρη')+' ακίδα: επαφή στο '+id+' · '+name,lead,'connected');
+ v7ContactMessage((lead==='red'?'Κόκκινη':'Μαύρη')+' ακίδα: επαφή στο '+v8PointLabel(id)+' · '+name,lead,'connected');
 }
 function v7RenderCable(overlay,c,lead){
  const id=s.probes[lead],m=v7LeadMotion[lead];
@@ -603,7 +691,7 @@ function v7UpdateLCD(val){
  lcd._v7Timeout=setTimeout(()=>lcd.classList.remove('v7-updated'),310);
 }
 
-function renderConnections(){const c=current();const status=$('probeStatus');status.replaceChildren();for(const lead of ['black','red']){const row=document.createElement('div');row.className='lead-state';const d=document.createElement('i');d.className='lead-dot '+lead;const t=document.createElement('span');const id=s.probes[lead];t.textContent=(lead==='black'?'Μαύρος':'Κόκκινος')+': '+(s.jacks[lead]||'χωρίς υποδοχή')+' → '+(id?id+' · '+c.points['ABCD'.indexOf(id)]:'χωρίς σημείο');row.append(d,t);status.append(row)}$('selectedLead').textContent='Ενεργή ακίδα: '+(s.selected==='black'?'ΜΑΥΡΗ (COM)':'ΚΟΚΚΙΝΗ ('+(s.jacks.red||'VΩ')+')')+' — πάτησε σημείο στο εξάρτημα ή στην κάρτα.'+(c.kind==='battery'?' Η μπαταρία διατηρεί τάση και με κλειστή ανάφλεξη.':'');$('selectedLead').classList.toggle('is-red',s.selected==='red');document.querySelectorAll('[data-terminal]').forEach(b=>{const p=b.dataset.terminal;b.className='terminal-card'+(s.probes.red===p&&s.probes.black===p?' both':s.probes.red===p?' red':s.probes.black===p?' black':'');b.disabled=s.locked});v7RenderConnections(c);}
+function renderConnections(){const c=current();const status=$('probeStatus');status.replaceChildren();for(const lead of ['black','red']){const row=document.createElement('div');row.className='lead-state';const d=document.createElement('i');d.className='lead-dot '+lead;const t=document.createElement('span');const id=s.probes[lead];t.textContent=(lead==='black'?'Μαύρος':'Κόκκινος')+': '+(s.jacks[lead]||'χωρίς υποδοχή')+' → '+(id?v8PointLabel(id)+' · '+c.points['ABCD'.indexOf(id)]:'χωρίς σημείο');row.append(d,t);status.append(row)}$('selectedLead').textContent='Ενεργή ακίδα: '+(s.selected==='black'?'ΜΑΥΡΗ (COM)':'ΚΟΚΚΙΝΗ ('+(s.jacks.red||'VΩ')+')')+' — πάτησε σημείο στο εξάρτημα ή στην κάρτα.'+(c.kind==='battery'?' Η μπαταρία διατηρεί τάση και με κλειστή ανάφλεξη.':'');$('selectedLead').classList.toggle('is-red',s.selected==='red');document.querySelectorAll('[data-terminal]').forEach(b=>{const p=b.dataset.terminal;b.className='terminal-card'+(s.probes.red===p&&s.probes.black===p?' both':s.probes.red===p?' red':s.probes.black===p?' black':'');b.disabled=s.locked});v7RenderConnections(c);}
 function beep(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const ctx=new A();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.value=.04;o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.18);o.onended=()=>ctx.close()}catch{}}
 $('record').onclick=()=>{if(s.locked||(s.mode==='exam'&&s.recorded))return;const v=measure();s.attempts++;if(!v.valid){$('recorded').textContent=s.mode==='training'?'Η μέτρηση δεν αντιστοιχεί στην ζητούμενη. Έλεγξε κλίμακα, υποδοχές, σημεία και κατάσταση κυκλώματος.':'Η καταχώριση δεν αντιστοιχεί στη ζητούμενη μέτρηση.';if(s.mode==='exam'){s.recorded={...v,valid:false};finish(false,null,'Δεν καταχωρίστηκε η ζητούμενη μέτρηση.')}return}s.recorded=v;$('recorded').textContent='Καταχωρίστηκε: '+v.display+' '+v.unit;$('decisionGuide').textContent='Επίλεξε τη σωστή ερμηνεία της μέτρησής σου.';[...$('answers').children].forEach(b=>b.disabled=false);$('status').className='setup-status ok';$('status').textContent='Η μέτρηση καταχωρίστηκε.';if(s.mode==='exam'){$('record').disabled=true;}}
 function choose(i,b){if(s.locked||!s.recorded?.valid)return;const c=current();if(s.firstAnswer===null)s.firstAnswer=i;s.chosen=i;if(i===c.correct){finish(true,i,c.why);return}if(s.mode==='exam'){finish(false,i,c.why);return}b.classList.add('wrong');b.disabled=true;$('feedback').hidden=false;$('feedback').className='lab8-feedback bad';$('feedback').textContent='Όχι ακόμη. Ερμήνευσε ξανά την τιμή και τη μονάδα της μέτρησης.';}
